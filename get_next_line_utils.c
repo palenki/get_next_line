@@ -6,11 +6,21 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/09 08:53:16 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/09 14:45:44 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+size_t	ft_strlen(const char *str)
+{
+	size_t	i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	return (i);
+}
 
 char	*ft_strchr(const char *str, int c)
 {
@@ -21,11 +31,37 @@ char	*ft_strchr(const char *str, int c)
 		return (NULL);
 	while (*str)
 	{
-		if((unsigned char)*str == wanted)
+		if ((unsigned char)*str == wanted)
 			return ((char *)str);
 		str++;
 	}
 	if ((unsigned char)*str == wanted)
 		return ((char *)str);
 	return (NULL);
+}
+
+char	*ft_substr(const char *str, unsigned int start, size_t len)
+{
+	char	*dst;
+	size_t	size;
+	size_t	i;
+
+	size = ft_strlen(str);
+	if (start >= size)
+		len = 0;
+	else if (len > (size - start))
+		len = size - start;
+	dst = malloc(len + 1);
+	if (!dst)
+		return (NULL);
+	i = 0;
+	while (str[start] && len > 0)
+	{
+		dst[i] = str[start];
+		i++;
+		start++;
+		len--;
+	}
+	dst[i] = '\0';
+	return (dst);
 }
