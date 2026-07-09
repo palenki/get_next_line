@@ -4,5 +4,8 @@
 *.out
 *main.c
 
+# Test files
+*.txt
+
 #Temporary
 *.swp

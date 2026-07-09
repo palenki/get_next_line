@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:41:30 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/01 11:47:48 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/09 11:05:15 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
 char	*get_next_line(int fd);
+char	*ft_strchr(const char *str, int c);
+char	*read_file(int fd, char *buf);
 
 #endif
