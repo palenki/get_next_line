@@ -6,11 +6,37 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/09 14:45:44 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 18:48:01 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	void	*memory;
+	size_t	total;
+	size_t	i;
+
+	if (size != 0 && nmemb > ((size_t)-1) / size)
+		return (NULL);
+	if (size == 0 || nmemb == 0)
+	{
+		nmemb = 1;
+		size = 1;
+	}
+	total = nmemb * size;
+	memory = malloc(total);
+	if (memory == NULL)
+		return (NULL);
+	i = 0;
+	while (total > i)
+	{
+		memory[i] = 0;
+		i++;
+	}
+	return (memory);
+}
 
 size_t	ft_strlen(const char *str)
 {
