@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:39:35 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/09 15:24:28 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 21:25:14 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,17 +31,28 @@ static char	*find_line(char *buf)
 	return (buf);
 }
 
-static char	*read_file(int fd, char *buf)
+static char	*read_file_line(int fd, char *buf)
 {
 	ssize_t	nbytes_read;
+	char	*temp_buf;
 
-	buf = malloc(BUFFER_SIZE + 1);
-	if (!buf)
+	temp_buf = ft_calloc(BUFFER_SIZE + 1);
+	if (!temp_buf)
 		return (NULL);
-	nbytes_read = read(fd, buf, BUFFER_SIZE);
-	if (nbytes_read < 0)
-		return (NULL);
-	buf[nbytes_read] = '\0';
+	nbytes_read = 1;
+	while (nbytes_read > 0 && !ft_strchr(buf, '\n'))
+	{
+		nbytes_read = read(fd, temp_buf, BUFFER_SIZE);
+		if (nbytes_read < 0)
+		{
+			free(temp_buf);
+			free(buf);
+			return (NULL);
+		}
+		temp_buf[nbytes_read] = '\0';
+		buf = unite_release_buffers(buf, temp_buf);
+	}
+	free(temp_buf);
 	return (buf);
 }
 
@@ -52,7 +63,11 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buf = read_file(fd, buf);
+	if (!buf)
+		buf = ft_calloc(1, 1);
+	if (!buf)
+		return (NULL);
+	buf = read_file_line(fd, buf);
 	if (!buf)
 		return (NULL);
 	line = find_line(buf);
