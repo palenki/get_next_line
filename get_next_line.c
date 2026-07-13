@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:39:35 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 21:25:14 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 21:59:54 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,12 @@ static char	*find_line(char *buf)
 	size_t	i;
 
 	i = 0;
-	if (ft_strchr(buf, '\n'))
-	{
-		while (buf[i] && buf[i] != '\n')
-			i++;
-		if (buf[i] == '\n')
-		{
-			i++;
-			return (ft_substr(buf, 0, i));
-		}
-	}
-	return (buf);
+	while (buf[i] && buf[i] != '\n')
+		i++;
+	if (buf[i] == '\n')
+		i++;
+	line = ft_substr(buf, 0, i);
+	return (line);
 }
 
 static char	*read_file_line(int fd, char *buf)
@@ -70,6 +65,11 @@ char	*get_next_line(int fd)
 	buf = read_file_line(fd, buf);
 	if (!buf)
 		return (NULL);
+	if (buf[0] == '\0')
+	{
+		free(buf);
+		return (NULL);
+	}
 	line = find_line(buf);
 	return (line);
 }
