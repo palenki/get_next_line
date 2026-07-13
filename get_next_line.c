@@ -6,11 +6,39 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:39:35 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 21:59:54 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 22:45:20 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+static char	*update_buf(char *buf)
+{
+	char	*new_buf;
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	while (buf[i] && buf[i] != '\n')
+		i++;
+	if (buf[i] == '\0')
+	{
+		free(buf);
+		return (NULL);
+	}
+	i++;
+	new_buf = ft_calloc(ft_strlen(buf + i) + 1, 1);
+	if (!new_buf)
+    {
+        free(buf);
+        return (NULL);
+    }
+	j = 0;
+	while (buf[i])
+		new_buf[j++] = buf[i++];
+	free(buf);
+	return (new_buf);
+}
 
 static char	*find_line(char *buf)
 {
@@ -18,6 +46,11 @@ static char	*find_line(char *buf)
 	size_t	i;
 
 	i = 0;
+	if (buf[0] == '\0')
+	{
+		free(buf);
+		return (NULL);
+	}
 	while (buf[i] && buf[i] != '\n')
 		i++;
 	if (buf[i] == '\n')
@@ -31,7 +64,7 @@ static char	*read_file_line(int fd, char *buf)
 	ssize_t	nbytes_read;
 	char	*temp_buf;
 
-	temp_buf = ft_calloc(BUFFER_SIZE + 1);
+	temp_buf = ft_calloc(BUFFER_SIZE + 1, sizeof(char));
 	if (!temp_buf)
 		return (NULL);
 	nbytes_read = 1;
@@ -65,11 +98,8 @@ char	*get_next_line(int fd)
 	buf = read_file_line(fd, buf);
 	if (!buf)
 		return (NULL);
-	if (buf[0] == '\0')
-	{
-		free(buf);
-		return (NULL);
-	}
 	line = find_line(buf);
+	if (!buf)
+		return (NULL);
 	return (line);
 }
