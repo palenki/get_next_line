@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 21:01:10 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 21:15:01 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,6 @@ char	*unite_release_buffers(char *buf, char *temp_buf)
 	if (!buf_united)
 	{
 		free(buf);
-		free(temp_buf);
 		return (NULL);
 	}
 	aux_uniter = buf_united;
@@ -114,6 +113,5 @@ char	*unite_release_buffers(char *buf, char *temp_buf)
 	while (*aux_s2)
 		*aux_uniter++ = *aux_s2++;
 	free(buf);
-	free(temp_buf);
 	return (buf_united);
 }
