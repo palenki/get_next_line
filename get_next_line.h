@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:41:30 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/09 15:25:19 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 22:52:03 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,10 @@
 # endif
 
 char	*get_next_line(int fd);
+size_t	ft_strlen(const char *str);
 char	*ft_substr(const char *str, unsigned int start, size_t len);
 char	*ft_strchr(const char *str, int c);
+void    *ft_calloc(size_t nmemb, size_t size);
+char    *unite_release_buffers(const char *buf, const char *temp_buf);
 
 #endif

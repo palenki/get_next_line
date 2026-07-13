@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 21:15:01 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 22:56:07 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ char	*ft_substr(const char *str, unsigned int start, size_t len)
 	return (dst);
 }
 
-char	*unite_release_buffers(char *buf, char *temp_buf)
+char	*unite_release_buffers(const char *buf, const char *temp_buf)
 {
 	char	*buf_united;
 	char	*aux_s1;
@@ -102,7 +102,7 @@ char	*unite_release_buffers(char *buf, char *temp_buf)
 	buf_united = ft_calloc(ft_strlen(buf) + ft_strlen(temp_buf) + 1);
 	if (!buf_united)
 	{
-		free(buf);
+		free((char *)buf);
 		return (NULL);
 	}
 	aux_uniter = buf_united;
@@ -112,6 +112,6 @@ char	*unite_release_buffers(char *buf, char *temp_buf)
 	aux_s2 = temp_buf;
 	while (*aux_s2)
 		*aux_uniter++ = *aux_s2++;
-	free(buf);
+	free((char *)buf);
 	return (buf_united);
 }
