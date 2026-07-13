@@ -6,11 +6,11 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/13 00:04:16 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/13 00:26:45 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/13 09:26:34 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 static char	*update_buf(char *buf)
 {

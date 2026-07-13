@@ -106,10 +106,10 @@ char	*unite_release_buffers(const char *buf, const char *temp_buf)
 		return (NULL);
 	}
 	aux_uniter = buf_united;
-	aux_s1 = buf;
+	aux_s1 = (char *)buf;
 	while (*aux_s1)
 		*aux_uniter++ = *aux_s1++;
-	aux_s2 = temp_buf;
+	aux_s2 = (char *)temp_buf;
 	while (*aux_s2)
 		*aux_uniter++ = *aux_s2++;
 	free((char *)buf);

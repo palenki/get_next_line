@@ -6,11 +6,11 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/13 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/13 00:05:50 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/13 09:26:57 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
@@ -106,10 +106,10 @@ char	*unite_release_buffers(const char *buf, const char *temp_buf)
 		return (NULL);
 	}
 	aux_uniter = buf_united;
-	aux_s1 = buf;
+	aux_s1 = (char *)buf;
 	while (*aux_s1)
 		*aux_uniter++ = *aux_s1++;
-	aux_s2 = temp_buf;
+	aux_s2 = (char *)temp_buf;
 	while (*aux_s2)
 		*aux_uniter++ = *aux_s2++;
 	free((char *)buf);
