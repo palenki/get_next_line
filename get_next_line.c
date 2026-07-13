@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 11:39:35 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 22:45:20 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 23:21:28 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@ static char	*update_buf(char *buf)
 	i++;
 	new_buf = ft_calloc(ft_strlen(buf + i) + 1, 1);
 	if (!new_buf)
-    {
-        free(buf);
-        return (NULL);
-    }
+	{
+		free(buf);
+		return (NULL);
+	}
 	j = 0;
 	while (buf[i])
 		new_buf[j++] = buf[i++];
@@ -99,7 +99,11 @@ char	*get_next_line(int fd)
 	if (!buf)
 		return (NULL);
 	line = find_line(buf);
-	if (!buf)
+	if (!line)
+	{
+		buf = NULL;
 		return (NULL);
+	}
+	buf = update_buf(buf);
 	return (line);
 }

@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 22:56:07 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 23:10:55 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	void	*memory;
-	size_t	total;
-	size_t	i;
+	unsigned char	*memory;
+	size_t			total;
+	size_t			i;
 
 	if (size != 0 && nmemb > ((size_t)-1) / size)
 		return (NULL);
@@ -35,7 +35,7 @@ void	*ft_calloc(size_t nmemb, size_t size)
 		memory[i] = 0;
 		i++;
 	}
-	return (memory);
+	return ((void *)memory);
 }
 
 size_t	ft_strlen(const char *str)
@@ -99,7 +99,7 @@ char	*unite_release_buffers(const char *buf, const char *temp_buf)
 	char	*aux_s2;
 	char	*aux_uniter;
 
-	buf_united = ft_calloc(ft_strlen(buf) + ft_strlen(temp_buf) + 1);
+	buf_united = ft_calloc(ft_strlen(buf) + ft_strlen(temp_buf) + 1, 1);
 	if (!buf_united)
 	{
 		free((char *)buf);
