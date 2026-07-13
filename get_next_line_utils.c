@@ -6,7 +6,7 @@
 /*   By: pauhenr2 <pauhenr2@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 07:29:29 by pauhenr2          #+#    #+#             */
-/*   Updated: 2026/07/12 18:48:01 by pauhenr2         ###   ########.fr       */
+/*   Updated: 2026/07/12 21:01:10 by pauhenr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,30 @@ char	*ft_substr(const char *str, unsigned int start, size_t len)
 	}
 	dst[i] = '\0';
 	return (dst);
+}
+
+char	*unite_release_buffers(char *buf, char *temp_buf)
+{
+	char	*buf_united;
+	char	*aux_s1;
+	char	*aux_s2;
+	char	*aux_uniter;
+
+	buf_united = ft_calloc(ft_strlen(buf) + ft_strlen(temp_buf) + 1);
+	if (!buf_united)
+	{
+		free(buf);
+		free(temp_buf);
+		return (NULL);
+	}
+	aux_uniter = buf_united;
+	aux_s1 = buf;
+	while (*aux_s1)
+		*aux_uniter++ = *aux_s1++;
+	aux_s2 = temp_buf;
+	while (*aux_s2)
+		*aux_uniter++ = *aux_s2++;
+	free(buf);
+	free(temp_buf);
+	return (buf_united);
 }
